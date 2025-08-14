@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Amino Acid Frequency Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background: #f7f7f7;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            font-family: monospace;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 5px;
+            text-align: center;
+        }
+        th {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h2>Amino Acid Frequency Counter</h2>
+    <p>Enter your protein sequence (single-letter amino acid codes):</p>
+    <textarea id="sequence" placeholder="MTEYKLVVVGAGGVGKSALTIQLIQNHFVDEYDPT"></textarea>
+    <br>
+    <button onclick="countAminoAcids()">Count Frequencies</button>
+
+    <div id="output"></div>
+
+    <script>
+        function countAminoAcids() {
+            const seq = document.getElementById("sequence").value.toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY]/g, "");
+            if (!seq) {
+                alert("Please enter a valid protein sequence using single-letter amino acid codes.");
+                return;
+            }
+
+            const aminoAcids = "ACDEFGHIKLMNPQRSTVWY".split("");
+            const counts = {};
+            aminoAcids.forEach(aa => counts[aa] = 0);
+
+            for (let char of seq) {
+                if (counts.hasOwnProperty(char)) {
+                    counts[char]++;
+                }
+            }
+
+            let table = "<table><tr><th>Amino Acid</th><th>Count</th><th>Percentage</th></tr>";
+            aminoAcids.forEach(aa => {
+                const percent = ((counts[aa] / seq.length) * 100).toFixed(2);
+                table += `<tr><td>${aa}</td><td>${counts[aa]}</td><td>${percent}%</td></tr>`;
+            });
+            table += "</table>";
+
+            document.getElementById("output").innerHTML = table;
+        }
+    </script>
+</body>
+</html>
